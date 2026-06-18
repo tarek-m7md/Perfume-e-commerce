@@ -4,7 +4,7 @@ try {
     if (cartString) cart = eval('(' + cartString + ')');
 } catch(e) { cart = []; }
 
-function addToCart(id, name, price, btn) {
+function addToCart(id, name, price, image , btn) {
     let found = false;
     for(let i = 0; i < cart.length; i++) {
         if(cart[i].id == id) {
@@ -14,7 +14,7 @@ function addToCart(id, name, price, btn) {
         }
     }
     if(!found) {
-        cart.push({id:id, name:name, price:parseFloat(price), quantity:1, emoji:'🌹'});
+        cart.push({id:id, name:name, price:parseFloat(price), quantity:1, image:image});
     }
     localStorage.setItem('cart', '(' + JSON.stringify(cart) + ')');
     updateBadge();
@@ -67,7 +67,9 @@ function displayCart() {
         const itemTotal = item.price * (item.quantity || 1);
         total += itemTotal;
         html += `<div class="cart-item">
-            <div class="product-emoji">🌹</div>
+            <div class="product-emoji">
+             <img src="static/assets/${item.image}" alt="${item.name}">
+            </div>
             <div class="cart-item-details">
                 <h3>${item.name}</h3>
                 <div class="product-price">$${item.price.toFixed(2)}</div>
@@ -98,7 +100,8 @@ document.addEventListener('DOMContentLoaded', function() {
             const id = parseInt(this.dataset.productId);
             const name = this.dataset.productName;
             const price = parseFloat(this.dataset.productPrice);
-            addToCart(id, name, price, this);
+            const image = this.dataset.productImage;
+            addToCart(id, name, price, image, this);
         });
     });
     

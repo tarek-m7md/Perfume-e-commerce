@@ -20,13 +20,17 @@
     <div class="products">
         {% for product in products %}
         <div class="product-card">
-            <div class="product-emoji">🌹</div>
+            <div class="product-emoji">
+                <img src="{{ url_for('static', filename='assets/' + product.image) }}" 
+                alt="{{ product.name }}">
+            </div>
             <h3>{{ product.name }}</h3>
             <div class="product-price">${{ "%.2f"|format(product.price) }}</div>
             <button class="btn add-cart-btn" 
                     data-product-id="{{ product.id }}" 
                     data-product-name="{{ product.name }}" 
-                    data-product-price="{{ product.price }}">Add to Cart</button>
+                    data-product-price="{{ product.price }}"
+                    data-product-image="{{ product.image }}">Add to Cart</button>
         </div>
         {% endfor %}
     </div>
