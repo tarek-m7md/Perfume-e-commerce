@@ -72,32 +72,43 @@ def login():
         action = request.form.get('action', '')
         
         # ADMIN LOGIN
-        if action == 'admin':
-            username = request.form.get('admin_username', '')
-            password = request.form.get('admin_password', '')
+        # USER REGISTER
+        if action == 'user':
+            username = request.form['username']
+            password = request.form['password']
+
             if username == ADMIN_USER and password == ADMIN_PASS:
                 session['admin_logged_in'] = True
                 flash('Admin login successful!', 'success')
-            else:
-                flash('Wrong admin credentials!', 'error')
-            return redirect(url_for('login'))
-        
-        # USER REGISTER
-        elif action == 'user':
-            username = request.form['username']
-            password = request.form['password']
+                return redirect(url_for('login'))
+
             conn = get_db()
             if conn:
-                cursor = conn.cursor()
-                cursor.execute("INSERT INTO users (username, password) VALUES (%s, %s)", (username, password))
-                conn.commit()
+                cursor = conn.cursor(dictionary=True)
+                cursor.execute("SELECT * FROM users WHERE username=%s AND password=%s",
+                    (username, password)
+                )
+                user = cursor.fetchone()
                 cursor.close()
                 conn.close()
-                flash(f'User {username} registered!', 'success')
-            else:
-                flash('Database error!', 'error')
-        
-        #ADD USER
+
+                if user:
+                    session['user_logged_in'] = True
+                    session['username'] = username
+                    flash('User login successful!', 'success')
+                else:
+                    conn = get_db()
+                    cursor = conn.cursor()
+                    cursor.execute("INSERT INTO users (username,password) VALUES (%s,%s)",
+                        (username,password)
+                    )
+                    conn.commit()
+                    cursor.close()
+                    conn.close()
+                    flash('New user registered!', 'success')
+                return redirect(url_for('login'))
+            
+            #ADD USER
         elif action == 'add_user' and session.get('admin_logged_in'):
             username = request.form['username']
             password = request.form['password']
@@ -123,7 +134,7 @@ def login():
                 flash(' User deleted!', 'success')
         
         return redirect(url_for('login'))
-    
+        
     return render_template('login.html', users=users)
 
 @app.route('/admin/logout')

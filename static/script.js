@@ -58,7 +58,7 @@ function displayCart() {
     const container = document.getElementById('cartContainer');
     if(!container) return;
     if(cart.length === 0) {
-        container.innerHTML = '<p style="text-align:center;color:#feca57;font-size:1.2rem;">Your cart is empty</p>';
+        container.innerHTML = '<p style="text-align:center;color:#8ee7ff;font-size:1.2rem;">Your cart is empty</p>';
         return;
     }
     let html = '', total = 0;

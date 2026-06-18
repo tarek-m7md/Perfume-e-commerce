@@ -23,19 +23,17 @@
         {% with messages = get_flashed_messages() %}
             {% if messages %}
                 {% for message in messages %}
-                    <div style="padding:1rem; margin:1rem 0; background:#4CAF50; color:white; border-radius:10px;">
+                    <div class="flash-message">
                         {{ message }}
                     </div>
                 {% endfor %}
             {% endif %}
         {% endwith %}
         
-        <!-- FORMS -->
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-bottom:3rem;">
-            
-            <!-- USER REGISTER -->
-            <div style="background:rgba(255,255,255,0.1); padding:2rem; border-radius:20px;">
-                <h2 style="color:#ff9966;">👤 Register User</h2>
+        <!-- USER REGISTER -->
+        <div style="display:flex; justify-content: center; gap:2rem; margin-bottom:3rem;">
+            <div style="background:rgba(10,20,30,0.8); flex:1; max-width:500px; padding:2rem; border:1px solid rgba(142,231,255,0.2);">
+                <h2 style="color:#8ee7ff;"> Register User</h2>
                 <form method="POST">
                     <input type="hidden" name="action" value="user">
                     <div class="form-group">
@@ -47,45 +45,25 @@
                     <button type="submit" class="btn">Register</button>
                 </form>
             </div>
-            
-            <!-- ADMIN LOGIN -->
-            <div style="background:rgba(255,153,102,0.3); padding:2rem; border-radius:20px; display:flex; flex-direction:column; justify-content:center; align-items:center;">
-                <h2 style="color:#ff5e62; margin-bottom:1rem;"> Admin</h2>
-                <p style="color:#fff; margin-bottom:1rem; text-align:center;">
-                    <strong>Username:</strong> admin<br>
-                    <strong>Password:</strong> 123456
-                </p>
-                <form method="POST">
-                    <input type="hidden" name="action" value="admin">
-                    <div class="form-group" style="margin-bottom:1rem;">
-                        <input type="text" name="admin_username" placeholder="admin" style="width:200px;">
-                    </div>
-                    <div class="form-group">
-                        <input type="password" name="admin_password" placeholder="123456" style="width:200px;">
-                    </div>
-                    <button type="submit" class="btn" style="background:linear-gradient(45deg,#ff5e62,#ff9966); width:100%;">
-                         Show Users Table
-                    </button>
-                </form>
-            </div>
-            
         </div>
         
         <!-- ADMIN TABLE -->
         {% if session.admin_logged_in %}
-        <div style="background:rgba(0,0,0,0.4); padding:2rem; border-radius:20px;">
+        <div style="background:rgba(10,20,30,0.85); padding:2rem; border:1px solid rgba(142,231,255,0.15); border-radius:20px;">
             
             <!-- LOGOUT -->
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
-                <h2 style="color:#4CAF50; font-size:2.5rem;">✅ USERS DATABASE ({{ users|length }})</h2>
-                <a href="{{ url_for('admin_logout') }}" class="btn" style="background:#f44336; padding:1rem 2rem;">
-                    🚪 Logout
+                <h2 style="color:#8ee7ff; font-size:2.5rem;">USERS DATABASE ({{ users|length }})</h2>
+                <a href="{{ url_for('admin_logout') }}" class="btn logout">
+                 Logout
                 </a>
             </div>
             
             <!--ADD USER -->
-            <div style="background:rgba(76,175,80,0.2); padding:1.5rem; border-radius:15px; margin-bottom:2rem;">
-                <h3 style="color:#4CAF50; margin-bottom:1rem;">➕ Add New User</h3>
+            <div class="add-user">
+                <h3 style="color:#8ee7ff; margin-bottom:1rem;">
+                    Add New User
+                </h3>
                 <form method="POST" style="display:flex; gap:1rem; flex-wrap:wrap;">
                     <input type="hidden" name="action" value="add_user">
                     <input type="text" name="username" placeholder="New Username" required style="flex:1; min-width:200px; padding:1rem;">
@@ -96,9 +74,9 @@
             
             <!-- USERS TABLE -->
             <div style="overflow-x:auto;">
-                <table style="width:100%; border-collapse:collapse; background:rgba(255,255,255,0.1); border-radius:15px; overflow:hidden;">
+                <table class="admin-table">
                     <thead>
-                        <tr style="background:linear-gradient(90deg,#ff5e62,#ff9966);">
+                        <tr style="background:linear-gradient(90deg,#0b1c26,#00bfff);">
                             <th style="padding:1.2rem; text-align:left; color:white;">ID</th>
                             <th style="padding:1.2rem; text-align:left; color:white;">Username</th>
                             <th style="padding:1.2rem; text-align:left; color:white;">Created</th>
@@ -109,14 +87,14 @@
                         {% for user in users %}
                         <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
                             <td style="padding:1rem; font-weight:500;">{{ user.id }}</td>
-                            <td style="padding:1rem; font-weight:600; color:#ff9966;">{{ user.username }}</td>
+                            <td style="padding:1rem; font-weight:600; color:#8ee7ff;">{{ user.username }}</td>
                             <td style="padding:1rem; color:#ccc;">{{ user.id }}th user</td>
                             <td style="padding:1rem; text-align:right;">
                                 <form method="POST" style="display:inline;" 
                                       onsubmit="return confirm('Delete {{ user.username }}')">
                                     <input type="hidden" name="action" value="delete">
                                     <input type="hidden" name="user_id" value="{{ user.id }}">
-                                    <button type="submit" style="background:#f44336; color:white; border:none; padding:0.7rem 1.5rem; border-radius:25px; cursor:pointer; font-weight:500;">
+                                    <button type="submit" class="delete-user-btn">
                                         Delete
                                     </button>
                                 </form>
