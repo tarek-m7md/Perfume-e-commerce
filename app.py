@@ -54,7 +54,11 @@ def static_files(filename):
 
 @app.route('/')
 def home():
-    return render_template('home.html', products=get_products(6))
+    return render_template('home.html', products=get_products(4))
+
+@app.route('/checkout')
+def checkout():
+    return render_template('checkout.html')
 
 @app.route('/product')
 def product():

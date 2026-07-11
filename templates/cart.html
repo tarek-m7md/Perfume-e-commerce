@@ -26,7 +26,9 @@
     
     <div id="cartTotalSection" class="cart-total" style="display: none;">
         <h2>Total: $<span id="cartTotal">0.00</span></h2>
-        <button class="btn" style="max-width: 300px;">Proceed to Checkout</button>
+        <a href="{{ url_for('checkout') }}" class="btn" style="max-width:300px; display:inline-block; text-align:center; text-decoration: none;">
+            Proceed to Checkout
+        </a>
     </div>
 </main>
 
