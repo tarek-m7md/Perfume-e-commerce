@@ -1,0 +1,85 @@
+/* LOGIN FORM */
+.login-main {
+  min-height:80vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+}
+.login-container {
+  background: rgba(10,20,30,0.95);
+  backdrop-filter: blur(15px);
+  border:1px solid rgba(142,231,255,0.3);
+  border-radius:25px;
+  padding:3rem;
+  width:100%;
+  max-width:450px;
+  text-align:center;
+}
+
+.form-group {
+  margin-bottom:1.5rem;
+}
+.form-group input {
+  width:100%;
+  padding:1rem;
+  border:1px solid rgba(142,231,255,0.5);
+  border-radius:15px;
+  background:rgba(255,255,255,0.1);
+  color:white;
+  font-size:1rem;
+}
+.form-group input::placeholder {
+  color:rgba(255,255,255,0.7);
+}
+.form-group input:focus {
+  outline:none;
+  border-color:#00bfff;
+  background:rgba(255,255,255,0.15);
+}
+
+/* TABLE  */
+.flash-message{
+  padding:1rem; 
+  margin:1rem 0;
+  background:rgba(0,191,255,0.2);
+  border:1px solid rgba(142,231,255,0.4);
+  color:#8ee7ff; 
+  color:white; 
+  border-radius:10px;
+}
+
+.add-user{
+  background:rgba(0,191,255,0.1);
+  border:1px solid rgba(142,231,255,0.2);
+  padding:1.5rem; 
+  margin-bottom:2rem;
+}
+
+.logout{
+  background:linear-gradient(90deg,#84bef4,#111); 
+  padding:1rem 2rem;
+}
+
+.admin-table{
+  width:100%;
+  border-collapse:collapse; 
+  background:rgba(255,255,255,0.1); 
+  border-radius:15px;
+  overflow:hidden;
+}
+
+.delete-user-btn{
+  background:linear-gradient(90deg,#333,#111);
+  color:white; 
+  border:1px solid rgba(255,255,255,0.15);
+  padding:0.7rem 1.5rem; 
+  border-radius:25px; 
+  cursor:pointer; 
+  font-weight:500;
+}
+
+tbody tr:hover {
+    background: rgba(0,191,255,0.08);
+    transition: 0.3s;
+}

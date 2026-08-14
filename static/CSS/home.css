@@ -1,0 +1,136 @@
+/* HERO SECTION */
+.hero{
+  min-height:85vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4rem;
+}
+
+.hero-content{
+  flex:1;
+}
+
+.hero-subtitle{
+  color:#8ee7ff;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:1rem;
+}
+
+.hero h1{
+  font-family:'Libre Baskerville', serif;
+  font-size:4.5rem;
+  line-height:1.1;
+  margin-bottom:1.5rem;
+}
+
+.hero-description{
+  font-size:1.1rem;
+  color:#d6d6d6;
+  max-width:550px;
+  margin-bottom:2rem;
+  line-height:1.8;
+}
+
+.hero-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:220px;
+  height:70px;
+  border:1px solid #8ee7ff;
+  border-radius:25px;
+  color:white;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.hero-btn:hover{
+  background:#8ee7ff;
+  color:black;
+}
+
+.hero-image{
+  flex:1;
+  display:flex;
+  justify-content:center;
+}
+
+.hero-image img{
+  width:430px;
+  animation:float 5s ease-in-out infinite;
+  filter:drop-shadow(0 30px 50px rgba(0,191,255,.35));
+}
+
+@keyframes float{
+  0%,100%{
+    transform:translateY(0);
+  }
+  50%{
+    transform:translateY(-20px);
+  }
+}
+
+.products-hero{
+  text-align:center;
+  padding:70px 20px 55px;
+  max-width:800px;
+  margin: 0 auto;
+}
+
+
+/* CATEGORIES */
+.categories{
+  margin:6rem 0;
+}
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:2rem;
+}
+.category-card{
+  text-decoration:none;
+  color:white;
+  text-align:center;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(142,231,255,.25);
+  backdrop-filter:blur(10px);
+  border-radius:20px;
+  padding:2rem;
+  transition:.35s;
+}
+.category-card:hover{
+  transform:translateY(-10px);
+  border-color:#8ee7ff;
+  box-shadow:0 15px 35px rgba(0,191,255,.25);
+}
+.category-card i{
+  font-size:3rem;
+  color:#8ee7ff;
+  margin-bottom:1rem;
+  transition:.35s;
+}
+.category-card:hover i{
+  transform:scale(1.15) rotate(8deg);
+}
+.category-card h3{
+  font-family:'Libre Baskerville',serif;
+  margin-bottom:.5rem;
+  color:#8ee7ff;
+}
+.category-card p{
+  color:#d7d7d7;
+  font-size:.95rem;
+}
+
+@media(max-width:600px){
+  .category-grid{
+    grid-template-columns:1fr;
+  }
+}
+@media(max-width:768px){
+  .category-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}

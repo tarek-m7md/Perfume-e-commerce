@@ -32,7 +32,22 @@ def get_products(limit=None):
         conn.close()
         return products or []
     except:
-        return [{"id":i, "name":f"Perfume {i}", "price":round(50+30*i,2)} for i in range(1,7)]
+        return []
+
+def product_detail(product_id):
+    try:
+        conn = get_db()
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute(
+            "SELECT * FROM products WHERE id = %s",
+            (product_id,)
+        )
+        product = cursor.fetchone()
+        cursor.close()
+        conn.close()
+        return product
+    except:
+        return None
 
 def get_users():
     try:
@@ -54,7 +69,7 @@ def static_files(filename):
 
 @app.route('/')
 def home():
-    return render_template('home.html', products=get_products(4))
+    return render_template('home.html', products=get_products(3))
 
 @app.route('/checkout')
 def checkout():
@@ -63,6 +78,18 @@ def checkout():
 @app.route('/product')
 def product():
     return render_template('product.html', products=get_products())
+
+@app.route('/product/<int:product_id>')
+def product_details(product_id):
+    product = product_detail(product_id)
+
+    if not product:
+        return "Product not found", 404
+
+    return render_template(
+        'product_details.html',
+        product=product
+    )
 
 @app.route('/cart')
 def cart():

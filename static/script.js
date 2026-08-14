@@ -67,7 +67,7 @@ function displayCart() {
         const itemTotal = item.price * (item.quantity || 1);
         total += itemTotal;
         html += `<div class="cart-item">
-            <div class="product-emoji">
+            <div class="product-image">
              <img src="static/assets/${item.image}" alt="${item.name}">
             </div>
             <div class="cart-item-details">
@@ -106,4 +106,27 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     if(document.getElementById('cartContainer')) displayCart();
+
+    const detailsButton = document.querySelectorAll('.view-details');
+    detailsButton.forEach(btn => {
+        btn.addEventListener('click',function() {
+            const id = this.dataset.productId;
+            window.location.href = `/product/${id}`;
+        });
+    })
+});
+
+
+const searchToggle = document.getElementById("searchToggle");
+const searchWrapper = document.querySelector(".search-wrapper");
+const searchClose = document.getElementById("searchClose");
+const searchInput = document.getElementById("searchInput");
+
+searchToggle.addEventListener("click" , () => {
+    searchWrapper.classList.add("search-open");
+    searchInput.focus();
+});
+searchClose.addEventListener("click", () => {
+    searchWrapper.classList.remove("search-open");
+    searchInput.value = "";
 });
