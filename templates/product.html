@@ -61,20 +61,24 @@
                         <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
                     </button>
                     <div class="search-input-wrapper" id="searchInputWrapper">
-                        <input
-                            type="text"
-                            id="searchInput"
-                            placeholder="Search perfumes..."
-                            autocomplete="off"
-                        >
-                        <button
-                            type="button"
-                            class="search-close"
-                            id="searchClose"
-                            aria-label="Close search"
-                        >
-                            <i class="fa-solid fa-xmark"></i>
-                        </button>
+                        <form method="GET" action="{{url_for('product')}}"> 
+                            <input
+                                name="search"
+                                type="text"
+                                id="searchInput"
+                                placeholder="Search perfumes..."
+                                autocomplete="off"
+                                value="{{current_search}}"
+                            >
+                            <button
+                                type="button"
+                                class="search-close"
+                                id="searchClose"
+                                aria-label="Close search"
+                            >
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </form>
                     </div>
                 </div>
 
@@ -84,18 +88,27 @@
                     <label for="sortProducts">
                         Sort By
                     </label>
-                    <select id="sortProducts">
-                        <option>Name (A-Z)</option>
-                        <option>
-                            Price (Low-High)
-                        </option>
-                        <option>
-                            Price (High-Low)
-                        </option>
-                        <option>
-                            Newest
-                        </option>
-                    </select>
+                    <form method="GET" action="{{url_for('product')}}">
+                        <input
+                        type="hidden"
+                        name="search"
+                        value="{{current_search}}"
+                        >
+                        <select id="sortProducts" name="sort" onchange="this.form.submit()">
+                            <option value="az" {% if current_sort == 'az' %}selected{% endif %}>
+                                Name (A-Z)
+                            </option>
+                            <option value="price_low" {% if current_sort == 'price_low' %}selected{% endif %}>
+                                Price (Low-High)
+                            </option>
+                            <option value="price_high" {% if current_sort == 'price_high' %}selected{% endif %}>
+                                Price (High-Low)
+                            </option>
+                            <option value="newest" {% if current_sort == 'newest' %}selected{% endif %}>
+                                Newest
+                            </option>
+                        </select>
+                    </form>
                 </div>
             </div>
         </div>
@@ -104,32 +117,37 @@
 
         <div class="categories">
             <button
-                class="category-btn active"
-                data-category="all"
+                class="category-btn
+                {% if current_category == '' %}active{% endif %}"
+                data-category=""
             >
                 All
             </button>
             <button
-                class="category-btn"
-                data-category="floral"
+                class="category-btn 
+                {% if current_category == 'Floral' %}active{% endif %}"
+                data-category="Floral"
             >
                 Floral
             </button>
             <button
-                class="category-btn"
-                data-category="woody"
+                class="category-btn
+                {% if current_category == 'Woody' %}active{% endif %}"
+                data-category="Woody"
             >
                 Woody
             </button>
             <button
-                class="category-btn"
-                data-category="citrus"
+                class="category-btn
+                {% if current_category == 'Citrus' %}active{% endif %}"
+                data-category="Citrus"
             >
                 Citrus
             </button>
             <button
-                class="category-btn"
-                data-category="oriental"
+                class="category-btn
+                {% if current_category == 'Oriental' %}active{% endif %}"
+                data-category="Oriental"
             >
                 Oriental
             </button>

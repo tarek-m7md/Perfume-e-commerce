@@ -3,6 +3,7 @@
 <head>
     <title>ADORE Perfumes</title>
     <link href="https://fonts.googleapis.com/css2?family=Luxurious+Script&family=Libre+Baskerville:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="/static/CSS/style.css">
     <link rel="stylesheet" href="/static/CSS/home.css">
@@ -20,56 +21,127 @@
 </div>
 
 <main>
-    <section class="hero">
-        <div class="hero-content">
-            <p class="hero-subtitle">Luxury Fragrances</p>
-            <h1>Discover Your Signature Scent</h1>
-
-            <p class="hero-description">
-                Explore timeless perfumes crafted to leave a lasting impression.
-                Every fragrance tells a story.
-            </p>
-            <div>
-                <a href="#trending" class="hero-btn">
-                    View Collection
+    <section class="hero-slider">
+        <div class="slider-track">
+            {% for collection in collections %}
+            <article
+                class="slide {% if loop.first %}active{% endif %}"
+                data-product-id="{{ collection.id }}"
+            >
+                <a
+                    href="{{ url_for('product') }}?collection={{ collection.id }}"
+                    class="slide-image"
+                >
+                    <img
+                        src="{{ url_for('static', filename='assets/' + collection.image) }}"
+                        alt="{{ collection.name }}"
+                    >
                 </a>
-            </div>
+            </article>
+            {% endfor %}
         </div>
-        <div class="hero-image">
-            <img src="{{ url_for('static', filename='assets/Dior.jpg') }}"
-            alt="Luxury Perfume">
+
+        <!-- SLIDER CONTROLS -->
+
+        <button
+            class="slider-arrow slider-prev"
+            type="button"
+            aria-label="Previous fragrance"
+        >
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <button
+            class="slider-arrow slider-next"
+            type="button"
+            aria-label="Next fragrance"
+        >
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <!-- SLIDER PROGRESS -->
+
+        <div class="slider-progress">
+            <span class="slider-current">01</span>
+            <div class="slider-line">
+                <span class="slider-line-fill"></span>
+            </div>
+            <span class="slider-total">
+               {{ "%02d"|format(collections|length) }}
+            </span>
         </div>
     </section>
-    <section class="categories">
-        <h2 class="section-title">
-            Categories
-        </h2>
-        <div class="category-grid">
-            <a href="{{ url_for('product', category='Floral') }}" class="category-card">
-                <i class="fa-solid fa-spa"></i>
-                <h3>Floral</h3>
-                <p>Soft & Elegant</p>
-            </a>
-
-            <a href="{{ url_for('product', category='Woody') }}" class="category-card">
-                <i class="fa-solid fa-tree"></i>
-                <h3>Woody</h3>
-                <p>Warm & Rich</p>
-            </a>
-
-            <a href="{{ url_for('product', category='Citrus') }}" class="category-card">
-                <i class="fa-solid fa-lemon"></i>
-                <h3>Citrus</h3>
-                <p>Fresh & Vibrant</p>
-            </a>
-
-            <a href="{{ url_for('product', category='Oriental') }}" class="category-card">
-                <i class="fa-solid fa-gem"></i>
-                <h3>Oriental</h3>
-                <p>Bold & Mysterious</p>
-            </a>
+    <section class="art-fragrance">
+        <div class="art-image">
+            <img 
+                src="{{ url_for('static', filename='assets/home.jpg') }}" 
+                alt="ADORE fragrance"
+            >
         </div>
 
+        <div class="art-content">
+            <span class="eyebrow">THE ADORE EXPERIENCE</span>
+
+            <h2>The Art of Fragrance</h2>
+
+            <p>
+                A fragrance is more than a scent.
+                It is an impression, a memory, a signature.
+                Discover scents chosen to become part of yours.
+            </p>
+
+            <a href="{{ url_for('product') }}" class="art-link">
+                Discover Fragrances
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+    <section class="scent-section">
+        <div class="scent-header">
+            <span class="eyebrow">FIND YOUR SIGNATURE</span>
+
+            <h2>Discover by Scent</h2>
+
+            <p>
+                Explore fragrances by the character and feeling
+                you want to carry with you.
+            </p>
+
+        </div>
+        <div class="scent-categories">
+
+            <a href="{{ url_for('product') }}?category=Woody" class="scent-card"
+            style="--scent-image: url('/static/assets/woody.webp');"
+            >
+                <h3>Woody</h3>
+                <p>Deep · Warm · Earthy</p>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="{{ url_for('product') }}?category=Floral" class="scent-card"
+            style="--scent-image: url('/static/assets/floral.jpg')";
+            >
+                <h3>Floral</h3>
+                <p>Elegant · Soft · Delicate</p>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="{{ url_for('product') }}?category=Oriental" class="scent-card"
+            style="--scent-image: url('/static/assets/oriental.jpg')";
+            >
+                <h3>Oriental</h3>
+                <p>Rich · Intense · Mysterious</p>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="{{ url_for('product') }}?category=Citrus" class="scent-card"
+            style="--scent-image: url('/static/assets/citrus.jpg')";
+            >
+                <h3>Citrus</h3>
+                <p>Fresh · Bright · Vibrant</p>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
     </section>
     <section id="trending">
         <h2 class="section-title">
@@ -86,10 +158,11 @@
             <h3>{{ product.name }}</h3>
             <div class="product-price">${{ "%.2f"|format(product.price) }}</div>
             <button class="btn add-cart-btn" 
-                    data-product-id="{{ product.id }}" 
-                    data-product-name="{{ product.name }}" 
-                    data-product-price="{{ product.price }}"
-                    data-product-image="{{ product.image }}">Add to Cart</button>
+                data-product-id="{{ product.id }}" 
+                data-product-name="{{ product.name }}" 
+                data-product-price="{{ product.price }}"
+                data-product-image="{{ product.image }}">Add to Cart
+            </button>
         </div>
         {% endfor %}
     </div>

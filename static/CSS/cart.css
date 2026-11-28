@@ -4,18 +4,20 @@
   margin:0 auto 2rem;
 }
 .cart-item {
-  background: rgba(255,255,255,0.05);
+  background:var(--white);
   backdrop-filter: blur(10px);
-  border:1px solid rgba(255,153,102,0.3);
+  border:1px solid var(--border);
   border-radius:20px;
   padding:2rem;
   margin-bottom:1.5rem;
   display:flex;
   align-items:center;
   gap:2rem;
+  box-shadow: 0 8px 25px rgba(65,74,76,0.05);
 }
 .cart-item-details {
   flex:1;
+  color:var(--outer-space);
 }
 .cart-actions {
   text-align:right;
@@ -26,33 +28,50 @@
   height:45px;
   padding:0;
   font-size:1.5rem;
+  background:var(--accent);
+  color:var(--white);
+  border:1px solid var(--accent);
+  cursor: pointer;
   margin:0 5px;
   border-radius:50%;
   min-height:auto;
 }
 .btn-remove {
-  background: linear-gradient(90deg, #333, #900000) !important;
-  border:1px solid rgba(255,255,255,0.2);
+  background: var(--outer-space);
+  color:var(--white);
+  border:1px solid var(--outer-space);
   margin-top:1rem;
   padding:0.8rem 1.5rem;
   font-size:0.9rem;
   width:auto;
 }
+
 .btn-remove:hover {
-  box-shadow:0 10px 25px rgba(255,255,255,0.15);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 10px 25px rgba(255, 78, 69, 0.15);
 }
+
 .cart-total {
   text-align:center;
   margin-top:3rem;
   padding:2.5rem;
-  background: rgba(0,191,255,0.1);
-  border:2px solid rgba(142,231,255,0.3);
+  background: var(--white);
+  border:2px solid var(--accent);
+  box-shadow: 0 12px 30px rgba(65,74,76,0.06);
   border-radius:25px;
   max-width:600px;
   margin-left:auto;
   margin-right:auto;
 }
 
+.cart-total h2,
+.cart-total h3 {
+  color: var(--outer-space);
+}
+.cart-total span {
+  color: var(--accent-dark);
+}
 
 @media (max-width: 768px) {
     .cart-item {

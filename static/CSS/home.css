@@ -1,136 +1,436 @@
-/* HERO SECTION */
-.hero{
-  min-height:85vh;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:4rem;
+/* =========================
+   HERO SLIDER
+========================= */
+
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 40vh;
+  min-height: 550px;
+  overflow: hidden;
 }
 
-.hero-content{
-  flex:1;
+/* SLIDES */
+
+.slider-track {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.slide {
+  width: 100%;
+  height: 80%;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(50px);
+  transition:
+    opacity 0.8s ease,
+    transform 1s ease,
+    visibility 0.8s;
+}
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
 }
 
-.hero-subtitle{
-  color:#8ee7ff;
-  letter-spacing:4px;
-  text-transform:uppercase;
-  margin-bottom:1rem;
+/* IMAGE */
+
+.slide-image {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.slide-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition:
+    transform 0.4s ease-in-out,
+    filter 0.4s ease;
+}
+.slide-image:hover img {
+  transform: scale(1.02);
+  filter: drop-shadow(0 30px 50px rgba(65, 74, 76, 0.15));
 }
 
-.hero h1{
-  font-family:'Libre Baskerville', serif;
-  font-size:4.5rem;
-  line-height:1.1;
-  margin-bottom:1.5rem;
+/* ARROWS */
+
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(65, 74, 76, 0.2);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+.slider-prev {
+  left: 2rem;
+}
+.slider-next {
+  right: 2rem;
 }
 
-.hero-description{
-  font-size:1.1rem;
-  color:#d6d6d6;
-  max-width:550px;
-  margin-bottom:2rem;
-  line-height:1.8;
+.slider-arrow:hover {
+  background: var(--accent);
+  color: var(--white);
+  border-color:var(--accent);
+  transform: translateY(-50%) scale(1.08);
 }
 
-.hero-btn{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:220px;
-  height:70px;
-  border:1px solid #8ee7ff;
-  border-radius:25px;
-  color:white;
-  text-decoration:none;
-  transition:.3s;
+/* PROGRESS */
+
+.slider-progress {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  color: var(--outer-space);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  z-index: 5;
 }
 
-.hero-btn:hover{
-  background:#8ee7ff;
-  color:black;
+.slider-line {
+  width: 120px;
+  height: 2px;
+  background: rgba(65, 74 , 76, 0.18);
+  overflow: hidden;
 }
 
-.hero-image{
-  flex:1;
-  display:flex;
-  justify-content:center;
+.slider-line-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
 }
 
-.hero-image img{
-  width:430px;
-  animation:float 5s ease-in-out infinite;
-  filter:drop-shadow(0 30px 50px rgba(0,191,255,.35));
+/* =========================================
+   THE ART OF FRAGRANCE
+========================================= */
+
+.art-fragrance {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  min-height: 600px;
+  margin: 100px auto;
+  max-width: 1400px;
+  overflow: hidden;
+  background: var(--white);
 }
 
-@keyframes float{
-  0%,100%{
-    transform:translateY(0);
-  }
-  50%{
-    transform:translateY(-20px);
-  }
+.art-image {
+  height: 600px;
+  overflow: hidden;
 }
 
-.products-hero{
-  text-align:center;
-  padding:70px 20px 55px;
-  max-width:800px;
+.art-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s ease;
+}
+
+.art-fragrance:hover .art-image img {
+  transform: scale(1.03);
+}
+
+.art-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 70px;
+  color: var(--outer-space);
+}
+
+.eyebrow {
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  opacity: 0.7;
+  color:var(--accent);
+}
+
+.art-content h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(38px, 4vw, 60px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 28px;
+}
+
+.art-content p {
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 2;
+  max-width: 430px;
+  margin-bottom: 35px;
+}
+
+.art-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  color: var(--outer-space);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 8px;
+  transition: gap 0.3s ease;
+}
+
+.art-link:hover {
+  gap: 22px;
+  color:var(--accent);
+}
+
+/* =========================================
+   DISCOVER BY SCENT
+========================================= */
+
+.scent-section {
+  max-width: 1400px;
+  margin: 140px auto;
+  padding: 0 40px;
+}
+
+.scent-header {
+  text-align: center;
+  margin-bottom: 65px;
+  color: var(--outer-space);
+}
+
+.scent-header h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 400;
+  margin: 0 0 20px;
+}
+
+.scent-header p {
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 500px;
   margin: 0 auto;
 }
 
-
-/* CATEGORIES */
-.categories{
-  margin:6rem 0;
-}
-.category-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:2rem;
-}
-.category-card{
-  text-decoration:none;
-  color:white;
-  text-align:center;
-  background:rgba(255,255,255,.05);
-  border:1px solid rgba(142,231,255,.25);
-  backdrop-filter:blur(10px);
-  border-radius:20px;
-  padding:2rem;
-  transition:.35s;
-}
-.category-card:hover{
-  transform:translateY(-10px);
-  border-color:#8ee7ff;
-  box-shadow:0 15px 35px rgba(0,191,255,.25);
-}
-.category-card i{
-  font-size:3rem;
-  color:#8ee7ff;
-  margin-bottom:1rem;
-  transition:.35s;
-}
-.category-card:hover i{
-  transform:scale(1.15) rotate(8deg);
-}
-.category-card h3{
-  font-family:'Libre Baskerville',serif;
-  margin-bottom:.5rem;
-  color:#8ee7ff;
-}
-.category-card p{
-  color:#d7d7d7;
-  font-size:.95rem;
+.scent-card h3,
+.scent-card p,
+.scent-card i {
+  position: relative;
+  z-index: 1;
 }
 
-@media(max-width:600px){
-  .category-grid{
-    grid-template-columns:1fr;
+/* CATEGORY GRID */
+
+.scent-categories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid rgba(65, 74, 76, 0.2);
+  border-left: 1px solid rgba(65, 74, 76, 0.2);
+}
+
+.scent-card {
+  position: relative;
+  min-height: 260px;
+  margin: 12px;
+  gap: 12px;
+  border-right: 1px solid rgba(65, 74, 76, 0.2);
+  border-bottom: 1px solid rgba(65, 74, 76, 0.2);
+  text-decoration: none;
+  color: var(--outer-space);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+.scent-card:before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background-image: var(--scent-image);
+  background-size: contain;
+  background-repeat: no-repeat;
+  transform: rotate(-45deg);
+  transition: all 0.3s ease;
+  z-index: 0;
+}
+
+.scent-card:hover {
+  background: var(--outer-space);
+  color: var(--white);
+  transform: scale(1.05);
+  box-shadow: 0 12px 20px rgba(65, 74, 76, 0.20);
+}
+
+.scent-card:hover:before {
+  top: 0;
+  left: 0;
+  opacity: 0.5;
+  transform: scale(1.1) rotate(0deg);
+}
+
+.scent-card h3 {
+  font-family: "Libre Baskerville", serif;
+  font-size: 34px;
+  font-weight: 400;
+  margin: 12px;
+
+  transition: transform 0.4s ease;
+}
+
+.scent-card p {
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  margin: 0;
+  opacity: 0.65;
+}
+
+.scent-card i {
+  position: absolute;
+  right: 40px;
+  bottom: 40px;
+  font-size: 14px;
+  transition: transform 0.4s ease;
+}
+
+.scent-card:hover h3 {
+  transform: translateX(8px);
+}
+
+.scent-card:hover i {
+  transform: translateX(8px);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .art-fragrance {
+    grid-template-columns: 1fr;
+    margin: 70px 25px;
+  }
+
+  .art-image {
+    height: 450px;
+  }
+
+  .art-content {
+    padding: 55px 40px;
+  }
+
+  .scent-section {
+    margin: 90px auto;
+    padding: 0 25px;
   }
 }
-@media(max-width:768px){
-  .category-grid{
-    grid-template-columns:repeat(2,1fr);
+
+@media (max-width: 600px) {
+  .art-fragrance {
+    margin: 60px 15px;
+  }
+
+  .art-image {
+    height: 350px;
+  }
+
+  .art-content {
+    padding: 45px 30px;
+  }
+
+  .art-content h2 {
+    font-size: 36px;
+  }
+
+  .scent-categories {
+    grid-template-columns: 1fr;
+  }
+
+  .scent-card {
+    min-height: 220px;
+    padding: 30px;
+  }
+
+  .scent-card h3 {
+    font-size: 28px;
+  }
+
+  .scent-card i {
+    right: 30px;
+    bottom: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-slider {
+    height: 100vh;
+  }
+  .slide-image img {
+    width: 100%;
+    height: 100%;
+  }
+  .slider-arrow {
+    width: 44px;
+    height: 44px;
+  }
+  .slider-prev {
+    left: 1rem;
+  }
+  .slider-next {
+    right: 1rem;
+  }
+
+  .slider-progress {
+    bottom: 1.5rem;
+  }
+  .slider-line {
+    width: 80px;
   }
 }

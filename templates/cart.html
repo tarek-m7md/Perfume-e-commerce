@@ -1,74 +1,96 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
+  <head>
     <title>Cart - ADORE</title>
-    <link href="https://fonts.googleapis.com/css2?family=Luxurious+Script&family=Libre+Baskerville:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/static/CSS/style.css">
-    <link rel="stylesheet" href="/static/CSS/cart.css">
-
-</head>
-<body>
-<div class="top-bar">
-    <header class="logo">ADORE</header>
-    <nav class="nav-center">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Luxurious+Script&family=Libre+Baskerville:wght@400;700&family=Poppins:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/CSS/style.css" />
+    <link rel="stylesheet" href="/static/CSS/cart.css" />
+  </head>
+  <body>
+    <div class="top-bar">
+      <header class="logo">ADORE</header>
+      <nav class="nav-center">
         <a href="{{ url_for('home') }}">Home</a>
         <a href="{{ url_for('product') }}">Products</a>
-        <a href="{{ url_for('cart') }}">Cart <span id="cartBadge" class="badge">0</span></a>
+        <a href="{{ url_for('cart') }}"
+          >Cart <span id="cartBadge" class="badge">0</span></a
+        >
         <a href="{{ url_for('login') }}">Login</a>
-    </nav>
-</div>
+      </nav>
+    </div>
 
-<main>
-    <h1 class="section-title">Your Cart</h1>
-    <div id="cartContainer">
-        <div id="cartLoading" style="text-align: center; color: #8ee7ff;">
-            Loading cart...
+    <main>
+      <h1 class="section-title">Your Cart</h1>
+
+      <div id="cartContainer">
+        <div
+          id="cartLoading"
+          style="text-align: center; color: var(--outer-space)"
+        >
+          Loading cart...
         </div>
-    </div>
-    
-    <div id="cartTotalSection" class="cart-total" style="display: none;">
+      </div>
+
+      <div id="cartTotalSection" class="cart-total" style="display: none">
         <h2>Total: $<span id="cartTotal">0.00</span></h2>
-        <a href="{{ url_for('checkout') }}" class="btn" style="max-width:300px; display:inline-block; text-align:center; text-decoration: none;">
-            Proceed to Checkout
+        <a
+          href="{{ url_for('checkout') }}"
+          class="btn"
+          style="
+            max-width: 300px;
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+          "
+        >
+          Proceed to Checkout
         </a>
-    </div>
-</main>
+      </div>
+    </main>
 
-<footer>
-    <p>2026 ADORE Perfumes</p>
-</footer>
+    <footer>
+      <p>2026 ADORE Perfumes</p>
+    </footer>
 
-<script src="{{ url_for('static', filename='script.js') }}">
-document.addEventListener('DOMContentLoaded', function() {
-    displayCart();
-});
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 
-function displayCart() {
-    const container = document.getElementById('cartContainer');
-    const totalSection = document.getElementById('cartTotalSection');
-    
-    if (cart.length === 0) {
-        container.innerHTML = '<p style="text-align: center; color: #feca57; font-size: 1.2rem;">Your cart is empty</p>';
-        totalSection.style.display = 'none';
-        return;
-    }
-    
-    let html = '';
-    let total = 0;
-    
-    for (let i = 0; i < cart.length; i++) {
-        const item = cart[i];
-        const itemTotal = item.price * item.quantity;
-        total += itemTotal;
-        
-        html += `
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        displayCart();
+      });
+
+      function displayCart() {
+        const container = document.getElementById("cartContainer");
+        const totalSection = document.getElementById("cartTotalSection");
+
+        if (cart.length === 0) {
+          container.innerHTML =
+            '<p style="text-align:center; color:var(--accent); font-size:1.2rem;">Your cart is empty</p>';
+          totalSection.style.display = "none";
+          return;
+        }
+
+        let html = "";
+        let total = 0;
+
+        for (let i = 0; i < cart.length; i++) {
+          const item = cart[i];
+          const itemTotal = item.price * item.quantity;
+          total += itemTotal;
+
+          html += `
             <div class="cart-item" data-index="${i}">
                 <div class="product-emoji">${item.emoji}</div>
+
                 <div class="cart-item-details">
                     <h3>${item.name}</h3>
                     <div class="product-price">$${item.price.toFixed(2)}</div>
                     <span class="quantity">Qty: ${item.quantity}</span>
                 </div>
+
                 <div class="cart-actions">
                     <button class="btn btn-small" onclick="updateQuantity(${i}, -1)">−</button>
                     <span class="quantity-display">${item.quantity}</span>
@@ -78,12 +100,12 @@ function displayCart() {
                 </div>
             </div>
         `;
-    }
-    
-    container.innerHTML = html;
-    document.getElementById('cartTotal').textContent = total.toFixed(2);
-    totalSection.style.display = 'block';
-}
-</script>
-</body>
+        }
+
+        container.innerHTML = html;
+        document.getElementById("cartTotal").textContent = total.toFixed(2);
+        totalSection.style.display = "block";
+      }
+    </script>
+  </body>
 </html>
